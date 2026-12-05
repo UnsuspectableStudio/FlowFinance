@@ -1,5 +1,4 @@
 <!doctype html>
-
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
@@ -44,3 +43,900 @@
       background: var(--bg-light);
       color: var(--text);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #6366f1, #0ea5e9);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
+    }
+
+    .brand small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: #94a3b8;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #cbd5e1;
+    }
+
+    .nav-links a:hover { color: #fff; }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(79, 70, 229, 0.35);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #4338ca, #4f46e5);
+      box-shadow: 0 14px 28px rgba(79, 70, 229, 0.45);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.3);
+    }
+    .btn-emerald:hover { background: linear-gradient(135deg, #047857, #059669); }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.15); }
+
+    .btn-light {
+      background: #fff;
+      color: var(--text);
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-light:hover { background: var(--surface-soft); }
+
+    .btn-kofi {
+      background: linear-gradient(135deg, #ff5e5b, #f43f5e);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(255, 94, 91, 0.3);
+    }
+    .btn-kofi:hover { background: linear-gradient(135deg, #e54845, #e11d48); }
+
+    .btn-sm { padding: 9px 14px; font-size: 0.85rem; border-radius: 10px; }
+    .btn-lg { padding: 14px 24px; font-size: 1rem; border-radius: 14px; }
+
+    /* Hero Dark Section */
+    .hero-wrap {
+      background:
+        radial-gradient(900px 420px at 15% -10%, rgba(79, 70, 229, 0.32), transparent 60%),
+        radial-gradient(700px 380px at 90% 10%, rgba(14, 165, 233, 0.22), transparent 60%),
+        var(--bg);
+      color: #fff;
+      padding: 64px 0 76px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(99, 102, 241, 0.16);
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      color: #c7d2fe;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .dot-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.2);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.1vw, 3.25rem);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #a5b4fc, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.84rem;
+      color: #94a3b8;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* App UI Mockup */
+    .mockup-shell {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+    }
+
+    .mockup-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 8px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      margin-bottom: 14px;
+    }
+
+    .mockup-dots { display: flex; gap: 6px; }
+    .mockup-dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+    .mockup-dots i:nth-child(1) { background: #fb7185; }
+    .mockup-dots i:nth-child(2) { background: #fbbf24; }
+    .mockup-dots i:nth-child(3) { background: #34d399; }
+
+    .mockup-title {
+      font-size: 0.74rem;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .mockup-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .m-card {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .m-card small {
+      display: block;
+      font-size: 0.72rem;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+
+    .m-card strong {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .m-card .up { color: #34d399; }
+    .m-card .down { color: #fb7185; }
+
+    .m-chart {
+      background: rgba(30, 41, 59, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .m-chart-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .bars {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      align-items: end;
+      height: 92px;
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .bar {
+      width: 100%;
+      border-radius: 8px 8px 4px 4px;
+      background: linear-gradient(180deg, #6366f1, #0ea5e9);
+    }
+
+    .bar-col span { font-size: 0.68rem; color: #94a3b8; }
+
+    /* Sections */
+    section.block { padding: 64px 0; }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .f-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, box-shadow 0.18s ease;
+    }
+
+    .f-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 34px rgba(15, 23, 42, 0.08);
+    }
+
+    .f-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #eef2ff;
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+
+    .f-icon svg { width: 22px; height: 22px; }
+
+    .f-card h3 {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .f-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Download Center */
+    .download-section {
+      background: #fff;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dl-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-bottom: 22px;
+    }
+
+    .dl-card {
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      background: var(--bg-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .dl-card.featured {
+      background: linear-gradient(145deg, #1e1b4b, #312e81);
+      color: #fff;
+      border-color: #4338ca;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .dl-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .dl-card.featured .dl-tag {
+      background: rgba(52, 211, 153, 0.18);
+      color: #6ee7b7;
+    }
+
+    .dl-card:not(.featured) .dl-tag {
+      background: #e0e7ff;
+      color: #3730a3;
+    }
+
+    .dl-card h3 { font-size: 1.3rem; font-weight: 700; }
+    .dl-card p { font-size: 0.92rem; opacity: 0.9; }
+
+    .dl-list {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 0.86rem;
+      opacity: 0.92;
+    }
+
+    .dl-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .smartscreen-banner {
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      color: #1e1b4b;
+      border-radius: 14px;
+      padding: 16px 20px;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    details p {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Support CTA */
+    .support-banner {
+      background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+      border: 1px solid #fecdd3;
+      border-radius: 22px;
+      padding: 34px 30px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .support-banner h3 {
+      font-size: 1.35rem;
+      color: #881337;
+      margin-bottom: 6px;
+    }
+
+    .support-banner p {
+      color: #9f1239;
+      max-width: 640px;
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #0b1120;
+      color: #94a3b8;
+      padding: 40px 0;
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a:hover { color: #fff; text-decoration: underline; }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .dl-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-logo">FF</span>
+        <span>
+          FlowFinance
+          <small>by UnsuspectableStudio</small>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="#funzionalita">Funzionalità</a>
+        <a href="#download">Download</a>
+        <a href="#faq">FAQ</a>
+        <a href="#sostieni">Sostieni</a>
+      </nav>
+      <div class="nav-cta">
+        <a
+          class="btn btn-glass btn-sm"
+          href="https://github.com/UnsuspectableStudio/FlowFinance"
+          target="_blank"
+          rel="noreferrer"
+        >
+          GitHub
+        </a>
+        <a class="btn btn-primary btn-sm" data-dl="installer" href="#download">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Scarica v1.4.0
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-wrap">
+    <div class="container hero-grid">
+      <div class="hero">
+        <div class="hero-badge">
+          <span class="dot-pulse"></span>
+          Versione 1.4.0 &bull; Windows 10 / 11 (x64) &bull; Freeware Offline
+        </div>
+        <h1>Controllo totale sulle tue finanze, <span>100% sul tuo PC.</span></h1>
+        <p>
+          <strong>FlowFinance — Personal Finance &amp; Budget Studio</strong> è l'applicazione desktop sviluppata da
+          <strong>Paolo Scalia (UnsuspectableStudio)</strong> per gestire conti, carte di credito, investimenti,
+          budget e importazioni Excel/CSV senza cloud né abbonamenti.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" data-dl="installer" download href="#download">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Scarica Installer Windows (.exe)
+          </a>
+          <a class="btn btn-glass btn-lg" data-dl="portable" download href="#download">
+            Versione Portabile (.zip)
+          </a>
+        </div>
+        <div class="hero-meta">
+          <span>✓ Gratis per sempre</span>
+          <span>✓ Database locale SQLite</span>
+          <span>✓ Italiano &amp; English</span>
+          <span>✓ Nessuna registrazione</span>
+        </div>
+      </div>
+
+      <div class="mockup-shell" aria-hidden="true">
+        <div class="mockup-bar">
+          <div class="mockup-dots"><i></i><i></i><i></i></div>
+          <div class="mockup-title">FlowFinance v1.4.0 — Panoramica</div>
+          <div class="mockup-title">127.0.0.1</div>
+        </div>
+        <div class="mockup-cards">
+          <div class="m-card">
+            <small>Saldo Reale Conto</small>
+            <strong class="up">€ 12.480,50</strong>
+          </div>
+          <div class="m-card">
+            <small>Uscite Mese Corrente</small>
+            <strong class="down">- € 1.340,20</strong>
+          </div>
+          <div class="m-card">
+            <small>Investimenti &amp; PAC</small>
+            <strong>€ 18.900,00</strong>
+          </div>
+          <div class="m-card">
+            <small>Risparmio Netto</small>
+            <strong class="up">+ 28,4%</strong>
+          </div>
+        </div>
+        <div class="m-chart">
+          <div class="m-chart-head">
+            <span>Andamento Entrate / Uscite</span>
+            <span>Anno Contabile 2026</span>
+          </div>
+          <div class="bars">
+            <div class="bar-col"><div class="bar" style="height:58%"></div><span>Gen</span></div>
+            <div class="bar-col"><div class="bar" style="height:72%"></div><span>Feb</span></div>
+            <div class="bar-col"><div class="bar" style="height:49%"></div><span>Mar</span></div>
+            <div class="bar-col"><div class="bar" style="height:84%"></div><span>Apr</span></div>
+            <div class="bar-col"><div class="bar" style="height:66%"></div><span>Mag</span></div>
+            <div class="bar-col"><div class="bar" style="height:92%"></div><span>Giu</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="funzionalita" class="block">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Funzionalità principali</span>
+        <h2>Progettato per la gestione finanziaria reale</h2>
+        <p>Tutto quello che di solito trovi solo in fogli Excel complessi o app cloud a pagamento, riunito in un programma desktop veloce.</p>
+      </div>
+
+      <div class="features-grid">
+        <article class="f-card">
+          <div class="f-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          </div>
+          <h3>Conti Correnti &amp; Carte di Credito</h3>
+          <p>Gestione multi-conto e multi-carta con saldo reale, addebiti mensili, stati di validazione e filtri istantanei per categoria e controparte.</p>
+        </article>
+
+        <article class="f-card">
+          <div class="f-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+          </div>
+          <h3>Importazione Excel/CSV Universale</h3>
+          <p>Abbina manualmente qualsiasi colonna del tuo estratto conto (Data, Descrizione, Importo, Categoria, Sotto-Categoria, Tag, Note) con regole automatiche.</p>
+        </article>
+
+        <article class="f-card">
+          <div class="f-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3>Curva di Spesa &amp; Confronto Multi-Anno</h3>
+          <p>Confronta spese ed entrate anno su anno per Macro-Categoria, Sotto-Categoria o Tag e verifica subito dove risparmiare.</p>
+        </article>
+
+        <article class="f-card">
+          <div class="f-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <h3>Investimenti, Risparmio &amp; PAC</h3>
+          <p>Monitora piani di accumulo, ETF e trasferimenti verso i tuoi obiettivi di risparmio in una vista dedicata.</p>
+        </article>
+
+        <article class="f-card">
+          <div class="f-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>100% Locale su SQLite + Backup JSON</h3>
+          <p>I tuoi dati bancari restano esclusivamente sul tuo disco. Crea ed esporta backup JSON o file Excel (`.xlsx`) quando vuoi.</p>
+        </article>
+
+        <article class="f-card">
+          <div class="f-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <h3>Bilingue IT / EN &amp; Aggiornamenti Facili</h3>
+          <p>Interfaccia e manuali integrati in Italiano e Inglese. L'installer mantiene i tuoi dati e backup ad ogni aggiornamento.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="download" class="block download-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Download diretto</span>
+        <h2>Scarica FlowFinance v1.4.0 per Windows</h2>
+        <p>Scegli il formato che preferisci: installazione guidata completa oppure pacchetto portabile pronto all'uso.</p>
+      </div>
+
+      <div class="dl-grid">
+        <div class="dl-card featured">
+          <div>
+            <span class="dl-tag">Consigliato</span>
+            <h3 style="margin-top:12px;">Installer Windows (.exe)</h3>
+            <p style="margin-top:8px;">Setup guidato per Windows 10 e Windows 11 (64 bit) con collegamento sul Desktop e aggiornamento sicuro.</p>
+          </div>
+          <ul class="dl-list">
+            <li>✓ Conserva automaticamente database e backup esistenti</li>
+            <li>✓ Include Note di Rilascio e Disinstallatore</li>
+            <li>✓ File: <code id="lbl-installer">FlowFinance-Setup-1.4.0.exe</code></li>
+          </ul>
+          <div class="dl-actions">
+            <a class="btn btn-emerald btn-lg" data-dl="installer" download href="#download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Scarica Installer (.exe)
+            </a>
+          </div>
+        </div>
+
+        <div class="dl-card">
+          <div>
+            <span class="dl-tag">Nessuna installazione</span>
+            <h3 style="margin-top:12px;">Versione Portabile (.zip)</h3>
+            <p style="margin-top:8px;">Estrai l'archivio dove vuoi (PC o chiavetta USB) e avvia direttamente <code>FlowFinance.exe</code>.</p>
+          </div>
+          <ul class="dl-list">
+            <li>✓ Zero modifiche al registro di sistema</li>
+            <li>✓ Dati salvati nella cartella locale <code>data/</code></li>
+            <li>✓ File: <code id="lbl-portable">FlowFinance-1.4.0-portable.zip</code></li>
+          </ul>
+          <div class="dl-actions">
+            <a class="btn btn-primary btn-lg" data-dl="portable" download href="#download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Scarica Portabile (.zip)
+            </a>
+            <a
+              class="btn btn-light btn-lg"
+              href="https://github.com/UnsuspectableStudio/FlowFinance/releases"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Archivio Release
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="smartscreen-banner">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4338ca" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <div>
+          <strong>Nota su Windows SmartScreen:</strong> trattandosi di un software freeware indipendente privo di certificato commerciale a pagamento, al primo avvio Windows può mostrare <em>"Windows ha protetto il PC"</em>. Clicca su <strong>Ulteriori informazioni &rarr; Esegui comunque</strong>.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="block">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Domande frequenti</span>
+        <h2>Tutto quello che c'è da sapere</h2>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>FlowFinance è davvero gratuito e senza limiti?</summary>
+          <p>Sì. FlowFinance è distribuito gratuitamente (Freeware) senza funzioni bloccate, senza limiti di movimenti e senza abbonamenti. Chi lo desidera può sostenere lo sviluppo con una donazione volontaria su Ko-fi.</p>
+        </details>
+        <details>
+          <summary>I miei dati finanziari vengono inviati online?</summary>
+          <p>No. L'app gira interamente in locale sul tuo computer (`127.0.0.1`) e salva tutto nel database SQLite locale. Nessun dato lascia il tuo PC.</p>
+        </details>
+        <details>
+          <summary>Posso importare gli estratti conto della mia banca?</summary>
+          <p>Sì. In <em>Importa Dati</em> puoi caricare file `.xlsx`, `.xlsm`, `.xls` o `.csv`, abbinare liberamente le colonne del file ai campi di FlowFinance e applicare regole automatiche per assegnare Categorie e Tag.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="sostieni" class="block" style="padding-top:10px;">
+    <div class="container">
+      <div class="support-banner">
+        <div>
+          <h3>Ti è utile FlowFinance? Sostieni UnsuspectableStudio</h3>
+          <p>
+            Il programma è gratuito per tutti. Se vuoi supportare il lavoro di <strong>Paolo Scalia</strong> e aiutare a
+            finanziare nuove funzionalità (inclusa la futura versione Android), puoi offrire un caffè su Ko-fi.
+          </p>
+        </div>
+        <a
+          class="btn btn-kofi btn-lg"
+          href="https://ko-fi.com/unsuspectablestudio"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          Offri un caffè su Ko-fi
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:#fff;">Copyright &copy; 2026 Paolo Scalia &mdash; UnsuspectableStudio</strong><br />
+        Licenza Proprietaria Freeware (Tutti i diritti riservati). Uso gratuito personale con supporto volontario.
+      </div>
+      <div class="footer-links">
+        <a href="https://UnsuspectableStudio.studio" target="_blank" rel="noreferrer">UnsuspectableStudio.studio</a>
+        <a href="mailto:unsuspectablestudio@gmail.com">unsuspectablestudio@gmail.com</a>
+        <a href="https://github.com/UnsuspectableStudio/FlowFinance/issues" target="_blank" rel="noreferrer">Segnala un bug</a>
+        <a href="https://ko-fi.com/unsuspectablestudio" target="_blank" rel="noreferrer">Ko-fi</a>
+      </div>
+    </div>
+  </footer>
+
+  <!--
+    CONFIGURAZIONE CENTRALIZZATA DOWNLOAD:
+    - Quando pubblichi su GitHub Releases, i link qui sotto puntano già al download diretto dell'ultima versione.
+    - Se invece carichi i file .exe e .zip nella cartella ./downloads/ del tuo sito web, cambia `mode` da "github" a "local".
+  -->
+  <script>
+    (function () {
+      const DOWNLOAD_CONFIG = {
+        mode: "github", // "github" oppure "local"
+        version: "1.4.0",
+        githubRepo: "UnsuspectableStudio/FlowFinance",
+        files: {
+          installer: "FlowFinance-Setup-1.4.0.exe",
+          portable: "FlowFinance-1.4.0-portable.zip"
+        }
+      };
+
+      const base =
+        DOWNLOAD_CONFIG.mode === "local"
+          ? "./downloads/"
+          : "https://github.com/" + DOWNLOAD_CONFIG.githubRepo + "/releases/latest/download/";
+
+      document.querySelectorAll("[data-dl]").forEach(function (el) {
+        const key = el.getAttribute("data-dl");
+        const fileName = DOWNLOAD_CONFIG.files[key];
+        if (fileName) {
+          el.setAttribute("href", base + fileName);
+          el.setAttribute("download", fileName);
+        }
+      });
+
+      const lblInst = document.getElementById("lbl-installer");
+      const lblPort = document.getElementById("lbl-portable");
+      if (lblInst) lblInst.textContent = DOWNLOAD_CONFIG.files.installer;
+      if (lblPort) lblPort.textContent = DOWNLOAD_CONFIG.files.portable;
+    })();
+  </script>
+</body>
+</html>
