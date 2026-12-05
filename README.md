@@ -1,55 +1,72 @@
-FlowFinance — Personal Finance & Budget Studio
+# FlowFinance — Personal Finance & Budget Studio
 
-Version
-Platform
-License
-Ko-fi
+![Version](https://img.shields.io/badge/version-1.0.4-indigo)
+![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20(x64)-blue)
+![License](https://img.shields.io/badge/license-Proprietary%20Freeware-emerald)
+[![Ko-fi](https://img.shields.io/badge/Support%20on-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/unsuspectablestudio)
 
-FlowFinance è un'applicazione desktop 100% locale e offline per la gestione completa della finanza personale, progettata da Paolo Scalia — UnsuspectableStudio.
+**FlowFinance** è un'applicazione desktop **100% locale e offline** per la gestione completa della finanza personale, progettata da **Paolo Scalia — UnsuspectableStudio**.
 
-Tutti i tuoi dati finanziari restano esclusivamente sul tuo computer (database locale SQLite), senza cloud obbligatori, senza abbonamenti e senza tracciamento.
+Tutti i tuoi dati finanziari restano esclusivamente sul tuo computer (database locale **SQLite**), senza cloud obbligatori, senza abbonamenti e senza tracciamento.
 
-Caratteristiche Principali
-Panoramica & Saldo Reale Conto: controllo immediato di entrate, uscite, saldo contabile e confronto con il saldo reale della banca.
-Conti Correnti & Carte di Credito: gestione multi-conto e multi-carta con addebiti, stati di validazione e filtri avanzati.
-Investimenti, Risparmio & PAC: sezione dedicata al monitoraggio di fondi, ETF, accumuli e rendimenti.
-Curva di Spesa & Verifica Libera (Multi-Anno): confronto visivo tra anni contabili per Macro-Categoria, Sotto-Categoria o Tag.
-Budget & Previsioni: pianificazione mensile/annuale con scostamenti tra budget previsto e spesa reale.
-Anni Contabili: apertura, chiusura, copia e backup isolato per singolo anno.
-Importazione Universale CSV / Excel (.xlsx, .xlsm, .xls):
-Abbinamento libero delle colonne (Data, Controparte/Descrizione, Importo o Entrate/Uscite, Categoria Principale, Sotto-Categoria, Tag, Stato, Note).
-Regole automatiche (Auto Rules) basate su parole chiave e Tag Predefinito.
-Anteprima modificabile prima della conferma.
-Esportazione & Backup: export Excel (.xlsx) filtrato e backup/ripristino completo in .json.
-Bilingue: interfaccia e manuali integrati in Italiano e Inglese.
-Download (Windows)
+---
 
-Scarica l'ultima versione dalla pagina Releases:
+## Caratteristiche Principali
 
-Pacchetto	Descrizione
-FlowFinance Setup 1.0.4.exe	Installer consigliato — installazione guidata con scelta aggiornamento (mantiene dati e backup) o installazione pulita, collegamenti Desktop/Menu Start e Release Notes.
-FlowFinance-1.0.4-portable.zip	Versione Portabile — estrai la cartella e avvia FlowFinance.exe senza installazione.
+- **Panoramica & Saldo Reale Conto**: controllo immediato di entrate, uscite, saldo contabile e confronto con il saldo reale della banca.
+- **Conti Correnti & Carte di Credito**: gestione multi-conto e multi-carta con addebiti, stati di validazione e filtri avanzati.
+- **Investimenti, Risparmio & PAC**: sezione dedicata al monitoraggio di fondi, ETF, accumuli e rendimenti.
+- **Curva di Spesa & Verifica Libera (Multi-Anno)**: confronto visivo tra anni contabili per Macro-Categoria, Sotto-Categoria o Tag.
+- **Budget & Previsioni**: pianificazione mensile/annuale con scostamenti tra budget previsto e spesa reale.
+- **Anni Contabili**: apertura, chiusura, copia e backup isolato per singolo anno.
+- **Importazione Universale CSV / Excel (`.xlsx`, `.xlsm`, `.xls`)**:
+  - Abbinamento libero delle colonne (*Data*, *Controparte/Descrizione*, *Importo* o *Entrate/Uscite*, *Categoria Principale*, *Sotto-Categoria*, *Tag*, *Stato*, *Note*).
+  - Regole automatiche (`Auto Rules`) basate su parole chiave e Tag Predefinito.
+  - Anteprima modificabile prima della conferma.
+- **Esportazione & Backup**: export Excel (`.xlsx`) filtrato e backup/ripristino completo in `.json`.
+- **Bilingue**: interfaccia e manuali integrati in **Italiano** e **Inglese**.
 
-Nota Windows SmartScreen: trattandosi di un software indipendente senza firma digitale commerciale a pagamento, al primo avvio Windows potrebbe mostrare l'avviso "Windows ha protetto il PC". Clicca su Ulteriori informazioni → Esegui comunque per avviare l'applicazione.
+---
 
-Documentazione
-Note di Rilascio (RELEASE_NOTES.md)
-Manuale Utente (IT)
-User Manual (EN)
-Sostieni il Progetto (Supporto Volontario)
+## Download (Windows)
 
-FlowFinance è gratuito (Freeware) e utilizzabile senza limitazioni o obblighi di pagamento.
-Se il programma ti è utile e desideri sostenere lo sviluppo futuro di FlowFinance e dei prossimi software di UnsuspectableStudio, puoi offrire un contributo volontario:
+Scarica l'ultima versione dalla pagina [**Releases**](https://github.com/UnsuspectableStudio/FlowFinance/releases/latest):
 
-Supporta su Ko-fi
+| Pacchetto | Descrizione |
+|---|---|
+| **`FlowFinance Setup 1.0.4.exe`** | **Installer consigliato** — installazione guidata con scelta aggiornamento (mantiene dati e backup) o installazione pulita, collegamenti Desktop/Menu Start e Release Notes. |
+| **`FlowFinance-1.0.4-portable.zip`** | **Versione Portabile** — estrai la cartella e avvia `FlowFinance.exe` senza installazione. |
 
-Ko-fi: https://ko-fi.com/unsuspectablestudio
-Licenza & Proprietà Intellettuale
+> **Nota Windows SmartScreen**: trattandosi di un software indipendente senza firma digitale commerciale a pagamento, al primo avvio Windows potrebbe mostrare l'avviso *"Windows ha protetto il PC"*. Clicca su **Ulteriori informazioni → Esegui comunque** per avviare l'applicazione.
 
-Copyright © 2026 Paolo Scalia — UnsuspectableStudio
-Tutti i diritti riservati (All Rights Reserved).
+---
 
-Licenza: Proprietaria Freeware — uso gratuito personale e non commerciale; sono vietati la modifica, la decompilazione/reverse engineering, la rimozione dei crediti d'autore e la ridistribuzione commerciale o alterata. Consulta LICENSE.txt per i termini completi.
-Sito web: https://UnsuspectableStudio.studio
-Contatto: unsuspectablestudio@gmail.com
-Segnalazioni bug / suggerimenti: apri una Issue su questo repository.
+## Documentazione
+
+- [Note di Rilascio (`RELEASE_NOTES.md`)](RELEASE_NOTES.md)
+- [Manuale Utente (IT)](docs/MANUALE_UTENTE.md)
+- [User Manual (EN)](docs/USER_MANUAL.md)
+
+---
+
+## Sostieni il Progetto (Supporto Volontario)
+
+**FlowFinance è gratuito (Freeware)** e utilizzabile senza limitazioni o obblighi di pagamento.  
+Se il programma ti è utile e desideri sostenere lo sviluppo futuro di FlowFinance e dei prossimi software di **UnsuspectableStudio**, puoi offrire un contributo volontario:
+
+[![Supporta su Ko-fi](https://img.shields.io/badge/Offri%20un%20caffè%20su-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/unsuspectablestudio)
+
+- **Ko-fi**: https://ko-fi.com/unsuspectablestudio
+
+---
+
+## Licenza & Proprietà Intellettuale
+
+**Copyright © 2026 Paolo Scalia — UnsuspectableStudio**  
+Tutti i diritti riservati (*All Rights Reserved*).
+
+- Licenza: **Proprietaria Freeware** — uso gratuito personale e non commerciale; sono vietati la modifica, la decompilazione/reverse engineering, la rimozione dei crediti d'autore e la ridistribuzione commerciale o alterata. Consulta [LICENSE.txt](LICENSE.txt) per i termini completi.
+- Sito web: https://UnsuspectableStudio.studio
+- Contatto: unsuspectablestudio@gmail.com
+- Segnalazioni bug / suggerimenti: apri una [**Issue**](https://github.com/UnsuspectableStudio/FlowFinance/issues) su questo repository.
+
