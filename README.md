@@ -1,10 +1,10 @@
 # FlowFinance — Personal Finance & Budget Studio
 
 <p align="left">
-  <a href="https://github.com/UnsuspectableStudio/FlowFinance/releases/latest/download/FlowFinance-Setup-1.0.4.exe">
+  <a href="https://github.com/UnsuspectableStudio/FlowFinance/releases/download/v1.0.4/FlowFinance.Setup.1.0.4.exe">
     <img src="https://img.shields.io/badge/Scarica%20per%20Windows-Installer%20(.exe)-4F46E5?style=for-the-badge&logo=windows&logoColor=white" alt="Scarica FlowFinance Installer (.exe)" />
   </a>
-  <a href="https://github.com/UnsuspectableStudio/FlowFinance/releases/latest/download/FlowFinance-1.0.4-portable.zip">
+  <a href="https://github.com/UnsuspectableStudio/FlowFinance/releases/download/v1.0.4/FlowFinance-1.0.4-win.zip">
     <img src="https://img.shields.io/badge/Versione%20Portabile-ZIP-0EA5E9?style=for-the-badge&logo=files&logoColor=white" alt="Scarica FlowFinance Portabile (.zip)" />
 </p>
 
