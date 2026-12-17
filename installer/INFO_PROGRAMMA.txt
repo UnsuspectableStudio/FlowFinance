@@ -1,0 +1,18 @@
+FlowFinance — Personal Finance & Budget Studio (v1.0.0)
+===========================================================
+
+Benvenuto nell'installazione guidata di FlowFinance.
+
+FlowFinance e' un'applicazione desktop locale per la gestione della
+finanza personale, dei conti correnti, delle carte di credito e del
+budget familiare.
+
+Caratteristiche principali:
+- Privacy totale: tutti i dati restano sul tuo PC (database SQLite locale).
+- Nessun componente esterno richiesto: runtime incluso nel pacchetto.
+- Importazione universale da estratti conto CSV ed Excel di qualsiasi banca.
+- Supporto multilingua (Italiano / English).
+- Manuale utente incluso nella cartella docs\.
+
+Premi Avanti per continuare con la scelta della cartella e la
+configurazione del tuo primo conto corrente.

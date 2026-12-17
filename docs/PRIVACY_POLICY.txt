@@ -1,0 +1,102 @@
+================================================================================
+FLOWFINANCE — PERSONAL FINANCE & BUDGET STUDIO
+INFORMATIVA SULLA PRIVACY / PRIVACY POLICY (MICROSOFT STORE & DESKTOP)
+================================================================================
+
+Ultimo aggiornamento / Last updated: 2026-12-05
+Sviluppatore / Developer: Paolo Scalia — UnsuspectableStudio
+Contatto / Contact: unsuspectablestudio@gmail.com
+Sito web / Website: https://UnsuspectableStudio.studio
+
+--------------------------------------------------------------------------------
+[ITALIANO] INFORMATIVA SULLA PRIVACY
+--------------------------------------------------------------------------------
+1. PRINCIPIO GENERALE (ARCHITETTURA 100% LOCALE E OFFLINE)
+   "FlowFinance — Personal Finance & Budget Studio" è un'applicazione desktop
+   progettata secondo il principio "Privacy by Design" e funziona interamente in
+   locale sul dispositivo dell'utente.
+
+2. DATI PERSONALI RACCOLTI DALLO SVILUPPATORE
+   Lo sviluppatore (Paolo Scalia — UnsuspectableStudio) NON raccoglie, NON
+   trasmette, NON memorizza su server remoti e NON condivide con terze parti
+   alcun dato personale, dato bancario o dato finanziario inserito nell'app.
+   In particolare:
+   - Nessun account utente o registrazione richiesta;
+   - Nessuna telemetria, analytics o tracciamento pubblicitario;
+   - Nessun collegamento automatico verso server bancari o cloud esterni.
+
+3. ARCHIVIAZIONE LOCALE DEI DATI SUL DISPOSITIVO
+   Tutti i dati inseriti o importati dall'utente (movimenti di conto corrente,
+   carte di credito, investimenti, categorie, budget, note e impostazioni)
+   vengono salvati esclusivamente sul computer dell'utente in un database
+   locale SQLite (cartella locale `data/finance.db` e relativi backup in
+   `data/backup/`).
+   Il server locale interno opera esclusivamente sull'indirizzo di loopback
+   `127.0.0.1` (accessibile solo dal dispositivo stesso).
+
+4. IMPORTAZIONE ED ESPORTAZIONE FILE
+   Quando l'utente importa file Excel/CSV o esporta report `.xlsx` o backup
+   `.json`, tali file vengono letti e generati localmente sul dispositivo senza
+   alcun invio verso Internet.
+
+5. COLLEGAMENTI ESTERNI OPZIONALI
+   Nella sezione "Info Programma" possono essere presenti link esterni facoltativi
+   (es. sito web dello studio, pagina di supporto volontario Ko-fi o repository
+   GitHub). Tali link si aprono nel browser solo su azione esplicita dell'utente
+   e sono soggetti alle rispettive informative sulla privacy dei siti esterni.
+
+6. CONTROLLO E CANCELLAZIONE DEI DATI
+   L'utente mantiene il controllo totale sui propri dati in ogni momento: può
+   esportare, eseguire il backup, modificare o eliminare definitivamente tutti i
+   dati direttamente dall'app oppure rimuovendo la cartella locale dei dati.
+
+7. CONTATTI
+   Per qualsiasi domanda relativa alla presente Informativa sulla Privacy:
+   Email: unsuspectablestudio@gmail.com
+
+--------------------------------------------------------------------------------
+[ENGLISH] PRIVACY POLICY
+--------------------------------------------------------------------------------
+1. OVERVIEW (100% LOCAL & OFFLINE ARCHITECTURE)
+   "FlowFinance — Personal Finance & Budget Studio" is a desktop application
+   built with Privacy by Design principles and operates entirely locally on the
+   user's device.
+
+2. DATA COLLECTION BY THE DEVELOPER
+   The developer (Paolo Scalia — UnsuspectableStudio) DOES NOT collect,
+   transmit, store on remote servers, or share with third parties any personal,
+   banking, or financial data entered into the application.
+   Specifically:
+   - No user account or sign-up is required;
+   - No telemetry, analytics, crash reporting, or advertising trackers;
+   - No automatic connection to external banking APIs or cloud services.
+
+3. LOCAL DATA STORAGE ON YOUR DEVICE
+   All data entered or imported by the user (bank transactions, credit card
+   movements, investments, categories, budgets, notes, and settings) is stored
+   exclusively on the user's computer in a local SQLite database (`data/finance.db`
+   and local backups in `data/backup/`).
+   The internal local API runs exclusively on the loopback interface `127.0.0.1`
+   and is not exposed to external networks.
+
+4. FILE IMPORT AND EXPORT
+   When importing Excel/CSV statements or exporting `.xlsx` reports and `.json`
+   backups, all processing happens locally on your device without uploading any
+   file to the Internet.
+
+5. OPTIONAL EXTERNAL LINKS
+   The "About / Program Info" section may contain optional external links (such
+   as the developer website, voluntary Ko-fi support page, or GitHub repository).
+   These links open in your default browser only when explicitly clicked and are
+   governed by the privacy policies of those respective external websites.
+
+6. USER CONTROL AND DATA DELETION
+   You retain full ownership and control of your data at all times. You may
+   export, back up, edit, or permanently delete all data directly within the
+   application or by deleting the local `data/` directory.
+
+7. CONTACT INFORMATION
+   If you have any questions regarding this Privacy Policy, please contact:
+   Email: unsuspectablestudio@gmail.com
+   Website: https://UnsuspectableStudio.studio
+================================================================================

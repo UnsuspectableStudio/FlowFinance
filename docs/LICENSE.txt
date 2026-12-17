@@ -1,0 +1,86 @@
+================================================================================
+FLOWFINANCE — PERSONAL FINANCE & BUDGET STUDIO
+LICENZA D'USO FREEWARE PROPRIETARIA (TUTTI I DIRITTI RISERVATI)
+PROPRIETARY FREEWARE LICENSE (ALL RIGHTS RESERVED)
+================================================================================
+
+Copyright (C) 2026 Paolo Scalia — UnsuspectableStudio
+Tutti i diritti riservati / All Rights Reserved.
+
+Contatto / Contact: unsuspectablestudio@gmail.com
+Sito / Website: https://UnsuspectableStudio.studio
+Supporto volontario / Voluntary support: https://ko-fi.com/unsuspectablestudio
+
+--------------------------------------------------------------------------------
+[ITALIANO] CONDIZIONI DI LICENZA
+--------------------------------------------------------------------------------
+1. PROPRIETÀ INTELLETTUALE
+   Il software "FlowFinance — Personal Finance & Budget Studio" (inclusi codice,
+   binari compilati/offuscati, interfaccia grafica, icone, documentazione e nomi
+   associati) è di esclusiva proprietà intellettuale di Paolo Scalia —
+   UnsuspectableStudio. La presente licenza non trasferisce alcun diritto di
+   proprietà o paternità sull'opera.
+
+2. CONCESSIONE D'USO GRATUITO (FREEWARE)
+   Il software è concesso in licenza d'uso gratuito per finalità personali e non
+   commerciali. L'utente può scaricare, installare e utilizzare gratuitamente
+   l'applicazione su propri dispositivi.
+
+3. SUPPORTO VOLONTARIO (DONATIONWARE)
+   L'uso del programma non comporta alcun obbligo di pagamento. Chi desidera
+   sostenere lo sviluppo può effettuare un contributo volontario tramite:
+   https://ko-fi.com/unsuspectablestudio
+
+4. RESTRIZIONI
+   Senza preventiva autorizzazione scritta dell'autore, è espressamente vietato:
+   a) modificare, alterare, adattare o creare opere derivate dal software;
+   b) decompilare, disassemblare, decodificare o tentare in qualsiasi modo di
+      risalire al codice sorgente dei binari offuscati (reverse engineering),
+      salvo nei limiti inderogabili previsti dalla legge;
+   c) rimuovere, occultare o alterare gli avvisi di copyright, i riferimenti
+      all'autore (Paolo Scalia — UnsuspectableStudio) o la presente licenza;
+   d) vendere, noleggiare, sublicenziare o distribuire a pagamento il software
+      o sue parti, né ridistribuirlo in pacchetti modificati.
+
+5. ESCLUSIONE DI GARANZIA E RESPONSABILITÀ
+   Il software è fornito "COSÌ COM'È" ("AS IS"), senza garanzie di alcun tipo,
+   espresse o implicite. L'autore non è responsabile per eventuali danni diretti
+   o indiretti o perdite di dati derivanti dall'uso del programma (si raccomanda
+   di utilizzare regolarmente la funzione di Backup integrata).
+
+--------------------------------------------------------------------------------
+[ENGLISH] LICENSE TERMS
+--------------------------------------------------------------------------------
+1. INTELLECTUAL PROPERTY
+   "FlowFinance — Personal Finance & Budget Studio" (including compiled/
+   obfuscated binaries, UI, icons, documentation and branding) is the exclusive
+   intellectual property of Paolo Scalia — UnsuspectableStudio.
+
+2. FREEWARE GRANT
+   You are granted a free, non-exclusive, non-transferable license to download,
+   install and use the software for personal, non-commercial purposes.
+
+3. VOLUNTARY SUPPORT
+   No payment is required. Voluntary donations to support development can be
+   made at: https://ko-fi.com/unsuspectablestudio
+
+4. RESTRICTIONS
+   Without prior written permission from the author, you may NOT:
+   (a) modify, adapt, or create derivative works;
+   (b) reverse engineer, decompile, or disassemble the obfuscated binaries,
+       except to the extent expressly permitted by applicable law;
+   (c) remove or alter copyright notices, author credits, or this license;
+   (d) sell, rent, sublicense, or redistribute modified packages.
+
+5. DISCLAIMER OF WARRANTY
+   THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. IN NO EVENT
+   SHALL THE AUTHOR BE LIABLE FOR ANY DAMAGES OR DATA LOSS ARISING FROM ITS USE.
+
+--------------------------------------------------------------------------------
+COMPONENTI DI TERZE PARTI / THIRD-PARTY COMPONENTS
+--------------------------------------------------------------------------------
+Questo programma utilizza librerie open source distribuite secondo le
+rispettive licenze permissive (MIT, ISC, Apache-2.0), tra cui React, Express,
+Electron, Tailwind CSS, Recharts, Lucide Icons e SheetJS (xlsx). I rispettivi
+avvisi di copyright restano di proprietà dei rispettivi autori.
+================================================================================

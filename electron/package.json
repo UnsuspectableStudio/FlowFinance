@@ -1,0 +1,62 @@
+{
+    "name":  "flowfinance-electron",
+    "version":  "1.1.0",
+    "description":  "FlowFinance Desktop (Electron)",
+    "main":  "main.cjs",
+    "scripts":  {
+                    "start":  "electron .",
+                    "pack":  "electron-builder --win nsis zip"
+                },
+    "build":  {
+                  "appId":  "local.flowfinance.desktop",
+                  "productName":  "FlowFinance",
+                  "directories":  {
+                                      "output":  "../release/electron-build"
+                                  },
+                  "files":  [
+                                "main.cjs",
+                                "package.json"
+                            ],
+                  "extraResources":  [
+                                         {
+                                             "from":  "../dist",
+                                             "to":  "dist"
+                                         },
+                                         {
+                                             "from":  "../release/FlowFinance/server",
+                                             "to":  "server"
+                                         },
+                                         {
+                                             "from":  "../docs",
+                                             "to":  "docs"
+                                         },
+                                         {
+                                             "from":  "../assets",
+                                             "to":  "assets"
+                                         }
+                                     ],
+                  "win":  {
+                              "target":  [
+                                             "nsis",
+                                             "zip"
+                                         ]
+                          },
+                  "nsis":  {
+                               "include":  "installer.nsh",
+                               "oneClick":  false,
+                               "allowToChangeInstallationDirectory":  true,
+                               "perMachine":  false,
+                               "createDesktopShortcut":  true,
+                               "createStartMenuShortcut":  true,
+                               "shortcutName":  "FlowFinance",
+                               "installerLanguages":  [
+                                                          "it",
+                                                          "en"
+                                                      ],
+                               "displayLanguageSelector":  true
+                           },
+                  "copyright":  "Copyright (C) 2026 Paolo Scalia (UnsuspectableStudio) — Tutti i diritti riservati. Distribuzione gratuita (Freeware) con supporto volontario."
+              },
+    "author":  "Paolo Scalia (UnsuspectableStudio) \u003cunsuspectablestudio@gmail.com\u003e",
+    "license":  "Proprietaria Freeware (All Rights Reserved)"
+}

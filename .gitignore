@@ -1,0 +1,8 @@
+node_modules/
+release/
+dist/
+data/
+electron/node_modules/
+*.exe
+*.zip
+

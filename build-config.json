@@ -1,0 +1,16 @@
+{
+  "appShortName": "FlowFinance",
+  "appName": "FlowFinance — Personal Finance & Budget Studio",
+  "version": "1.1.0",
+  "releaseDate": "2026-12-12",
+  "developer": "Paolo Scalia — UnsuspectableStudio",
+  "author": "Paolo Scalia (UnsuspectableStudio) <unsuspectablestudio@gmail.com>",
+  "copyright": "Copyright (C) 2026 Paolo Scalia (UnsuspectableStudio) — Tutti i diritti riservati. Distribuzione gratuita (Freeware) con supporto volontario.",
+  "license": "Proprietaria Freeware (All Rights Reserved)",
+  "contactEmail": "unsuspectablestudio@gmail.com",
+  "websiteUrl": "https://UnsuspectableStudio.studio",
+  "manualUrl": "docs/MANUALE_UTENTE.md",
+  "supportUrl": "https://ko-fi.com/unsuspectablestudio",
+  "description": "Applicazione desktop locale per la gestione della finanza personale, movimenti di conto corrente, carte di credito, investimenti/risparmi, curva di spesa, confronto multi-anno, budget & previsioni, anni contabili e importazione universale da estratti conto CSV ed Excel.",
+  "references": "Basato su React, TypeScript, Tailwind CSS, Recharts, Express, SheetJS (xlsx) e database locale SQLite. Da una idea di Paolo Scalia e dei suoi file di gestione finanza personale"
+}
