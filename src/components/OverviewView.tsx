@@ -168,6 +168,12 @@ export const OverviewView: React.FC<Props> = ({
       .sort((a, b) => (a.data || '').localeCompare(b.data || ''));
   }, [transactions, creditCardMovements, selectedYear, selectedMonth]);
 
+  const unvalidatedNetTotal = useMemo(() => {
+    return unvalidatedQueue.reduce((sum, r) => {
+      return sum + (r.type === 'ENTRATA' ? Number(r.entrate || 0) : -Number(r.uscite || 0));
+    }, 0);
+  }, [unvalidatedQueue]);
+
   const chartData = annual.months.map(m => ({
     name: m.shortLabel,
     Entrate: Math.round(m.entrate * 100) / 100,
@@ -189,18 +195,6 @@ export const OverviewView: React.FC<Props> = ({
             >
               {years.map(y => (
                 <option key={y} value={y}>{y}</option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label className="block text-[11px] font-medium text-slate-500 mb-0.5">{tr('Mese Focus', 'Focus Month')}</label>
-            <select
-              value={selectedMonth}
-              onChange={e => setSelectedMonth(Number(e.target.value))}
-              className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-semibold text-slate-800 outline-none focus:border-indigo-500"
-            >
-              {(lang === 'en' ? MONTH_NAMES_EN : MONTH_NAMES).map((name, idx) => (
-                <option key={name} value={idx + 1}>{name}</option>
               ))}
             </select>
           </div>
@@ -278,17 +272,42 @@ export const OverviewView: React.FC<Props> = ({
         )}
       </div>
 
-      {/* Annual Recap KPI Cards */}
-      <div className="space-y-2">
+      {/* Annual Recap KPI Cards — Hero Verdict + 4 Supporting */}
+      <div className="space-y-2.5">
         <div className="flex items-center justify-between">
           <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
             {tr(`Riepilogo Anno ${selectedYear}`, `Annual Recap ${selectedYear}`)}
           </h3>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-6 gap-4">
+          {/* Hero Verdict Card */}
+          <div className="xl:col-span-2 rounded-2xl border border-indigo-200/80 bg-gradient-to-br from-indigo-50/70 via-white to-white p-5 shadow-2xs flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-slate-500">{tr(`Totale Entrate (${selectedYear})`, `Total Income (${selectedYear})`)}</span>
+              <span className="text-xs font-semibold uppercase tracking-wide text-indigo-700">
+                {tr('Saldo Reale Conto', 'Actual Bank Balance')}
+              </span>
+              <span className="rounded-xl bg-indigo-100 p-2 text-indigo-600">
+                <Scale className="h-4 w-4" />
+              </span>
+            </div>
+            <div
+              className={`mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums ${
+                realBankBalance >= 0 ? 'text-slate-900' : 'text-rose-600'
+              }`}
+            >
+              {formatEUR(realBankBalance)}
+            </div>
+            <div className="mt-3 pt-2.5 border-t border-indigo-100/80 flex items-center justify-between text-xs tabular-nums">
+              <span className="text-slate-500 font-medium">{tr(`Balance ${selectedYear}`, `Balance ${selectedYear}`)}</span>
+              <span className={`font-bold ${annual.totBalance >= 0 ? 'text-emerald-700' : 'text-rose-600'}`}>
+                {annual.totBalance >= 0 ? '+' : ''}{formatEUR(annual.totBalance)}
+              </span>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs flex flex-col justify-between">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-medium text-slate-500">{tr(`Entrate (${selectedYear})`, `Income (${selectedYear})`)}</span>
               <span className="rounded-lg bg-emerald-50 p-1.5 text-emerald-600">
                 <TrendingUp className="h-4 w-4" />
               </span>
@@ -296,57 +315,29 @@ export const OverviewView: React.FC<Props> = ({
             <div className="mt-2 text-xl font-bold text-emerald-700 tabular-nums">
               {formatEUR(annual.totEntrate)}
             </div>
-            <div className="mt-1 text-[11px] text-slate-500 tabular-nums">
+            <div className="mt-2 text-[11px] text-slate-500 tabular-nums">
               {monthLabel(selectedMonth)}: <span className="font-semibold text-slate-700">{formatEUR(currentMonthBucket.entrate)}</span>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-slate-500">{tr(`Totale Uscite (${selectedYear})`, `Total Expenses (${selectedYear})`)}</span>
-              <span className="rounded-lg bg-rose-50 p-1.5 text-rose-600">
+              <span className="text-xs font-medium text-slate-500">{tr(`Uscite (${selectedYear})`, `Expenses (${selectedYear})`)}</span>
+              <span className="rounded-lg bg-slate-100 p-1.5 text-slate-600">
                 <TrendingDown className="h-4 w-4" />
               </span>
             </div>
-            <div className="mt-2 text-xl font-bold text-rose-700 tabular-nums">
+            <div className="mt-2 text-xl font-bold text-slate-900 tabular-nums">
               {formatEUR(annual.totUscite)}
             </div>
-            <div className="mt-1 text-[11px] text-slate-500 tabular-nums">
+            <div className="mt-2 text-[11px] text-slate-500 tabular-nums">
               {monthLabel(selectedMonth)}: <span className="font-semibold text-slate-700">{formatEUR(currentMonthBucket.uscite)}</span>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-slate-500">{tr(`Totale Balance (${selectedYear})`, `Total Balance (${selectedYear})`)}</span>
-              <span className="rounded-lg bg-indigo-50 p-1.5 text-indigo-600">
-                <Scale className="h-4 w-4" />
-              </span>
-            </div>
-            <div
-              className={`mt-2 text-xl font-bold tabular-nums ${
-                annual.totBalance >= 0 ? 'text-emerald-700' : 'text-rose-600'
-              }`}
-            >
-              {formatEUR(annual.totBalance)}
-            </div>
-            <div className="mt-1 text-[11px] text-slate-500 tabular-nums">
-              {tr('Saldo Reale Conto:', 'Actual Bank Balance:')}{' '}
-              <span className={`font-semibold ${realBankBalance >= 0 ? 'text-indigo-700' : 'text-rose-600'}`}>
-                {formatEUR(realBankBalance)}
-              </span>
-              <span className="block text-[10px] text-slate-400">
-                {tr(
-                  'Liquidità contabilizzata complessiva (tutti gli anni + saldi iniziali)',
-                  'Total booked liquidity across all years + initial balances'
-                )}
-              </span>
-            </div>
-          </div>
-
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-slate-500">{tr(`Carta di Credito (${selectedYear})`, `Credit Card (${selectedYear})`)}</span>
+              <span className="text-xs font-medium text-slate-500">{tr(`Carta (${selectedYear})`, `Card (${selectedYear})`)}</span>
               <span className="rounded-lg bg-violet-50 p-1.5 text-violet-600">
                 <CreditCard className="h-4 w-4" />
               </span>
@@ -354,14 +345,14 @@ export const OverviewView: React.FC<Props> = ({
             <div className="mt-2 text-xl font-bold text-violet-700 tabular-nums">
               {formatEUR(annualCreditCardSpend)}
             </div>
-            <div className="mt-1 text-[11px] text-slate-500 tabular-nums">
-              {tr('Addebito', 'Bill')} {MONTH_NAMES[nextMonth - 1]}: <span className="font-semibold text-violet-700">{formatEUR(nextMonthCardBill)}</span>
+            <div className="mt-2 text-[11px] text-slate-500 tabular-nums">
+              {tr('Addebito', 'Bill')} {monthLabel(nextMonth)}: <span className="font-semibold text-violet-700">{formatEUR(nextMonthCardBill)}</span>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-slate-500">{tr('Investimenti & Risparmi', 'Investments & Savings')}</span>
+              <span className="text-xs font-medium text-slate-500">{tr('Investimenti', 'Investments')}</span>
               <span className="rounded-lg bg-cyan-50 p-1.5 text-cyan-600">
                 <PiggyBank className="h-4 w-4" />
               </span>
@@ -369,16 +360,17 @@ export const OverviewView: React.FC<Props> = ({
             <div className="mt-2 text-xl font-bold text-cyan-700 tabular-nums">
               {formatEUR(investmentsSummary.annualNet)}
             </div>
-            <div className="mt-1 text-[11px] text-slate-500 tabular-nums">
-              {tr('Patrimonio totale:', 'Total portfolio:')} <span className="font-semibold text-cyan-700">{formatEUR(investmentsSummary.totalPortfolio)}</span> ({investmentsSummary.count})
+            <div className="mt-2 text-[11px] text-slate-500 tabular-nums">
+              {tr('Totale:', 'Total:')} <span className="font-semibold text-cyan-700">{formatEUR(investmentsSummary.totalPortfolio)}</span> ({investmentsSummary.count})
             </div>
           </div>
         </div>
       </div>
 
-      {/* Main Chart + Unvalidated Queue */}
+      {/* Main Chart + Focus Mese & Unvalidated Queue */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 border border-slate-800 p-5 text-white shadow-sm">
+        <div className="lg:col-span-2 flex flex-col gap-3">
+          <div className="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 border border-slate-800 p-5 text-white shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div>
               <h3 className="text-sm font-semibold text-white">
@@ -389,9 +381,6 @@ export const OverviewView: React.FC<Props> = ({
               </p>
             </div>
             <div className="flex items-center gap-3">
-              <span className="text-xs font-medium text-slate-400 tabular-nums">
-                BGT Mese 13: <strong className="text-slate-100">{formatEUR(annual.bgtBalance)}</strong>
-              </span>
               <div className="inline-flex rounded-xl bg-slate-800/90 p-1 border border-slate-700/70 text-[11px]">
                 <button
                   type="button"
@@ -455,20 +444,83 @@ export const OverviewView: React.FC<Props> = ({
               )}
             </ResponsiveContainer>
           </div>
+          </div>
+
+          {/* Selezione Mese Focus sotto il grafico */}
+          <div className="rounded-2xl border border-slate-200 bg-white px-4 py-2.5 shadow-2xs flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              {tr('Mese Focus', 'Focus Month')}
+            </span>
+            <div className="flex flex-wrap items-center gap-1">
+              {annual.months.map(m => (
+                <button
+                  key={m.month}
+                  type="button"
+                  onClick={() => setSelectedMonth(m.month)}
+                  className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                    m.month === selectedMonth
+                      ? 'bg-indigo-600 text-white shadow-2xs'
+                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                  }`}
+                >
+                  {m.shortLabel}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
 
-        {/* Unvalidated Forecast Queue */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs flex flex-col">
-          <div className="flex items-center justify-between mb-3">
+        {/* Right Column: Focus Mese + Unvalidated Forecast Queue */}
+        <div className="flex flex-col gap-4">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs space-y-2.5">
+            <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
+              {tr(`Focus ${monthLabel(selectedMonth)} ${selectedYear}`, `${monthLabel(selectedMonth)} ${selectedYear} Focus`)}
+            </div>
+            <div className="grid grid-cols-2 gap-2.5 text-xs tabular-nums">
+              <div className="rounded-xl bg-slate-50 px-3 py-2">
+                <div className="text-[11px] text-slate-500">{tr('Entrate', 'Income')}</div>
+                <div className="font-bold text-emerald-700">{formatEUR(currentMonthBucket.entrate)}</div>
+              </div>
+              <div className="rounded-xl bg-slate-50 px-3 py-2">
+                <div className="text-[11px] text-slate-500">{tr('Uscite', 'Expenses')}</div>
+                <div className="font-bold text-slate-900">{formatEUR(currentMonthBucket.uscite)}</div>
+              </div>
+              <div className="rounded-xl bg-slate-50 px-3 py-2">
+                <div className="text-[11px] text-slate-500">{tr('Balance', 'Balance')}</div>
+                <div className={`font-bold ${currentMonthBucket.balance >= 0 ? 'text-emerald-700' : 'text-rose-600'}`}>
+                  {formatEUR(currentMonthBucket.balance)}
+                </div>
+              </div>
+              <div className="rounded-xl bg-slate-50 px-3 py-2">
+                <div className="text-[11px] text-slate-500">{tr(`Carta (${monthLabel(nextMonth)})`, `Card (${monthLabel(nextMonth)})`)}</div>
+                <div className="font-bold text-violet-700">{formatEUR(nextMonthCardBill)}</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs flex flex-col flex-1">
+          <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-2">
               <Clock className="h-4 w-4 text-amber-600" />
               <h3 className="text-sm font-semibold text-slate-900">
                 {tr('Movimenti Previsti', 'Forecasted Movements')} ({monthLabel(selectedMonth)})
               </h3>
             </div>
-            <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">
-              {unvalidatedQueue.length}
-            </span>
+            <div className="flex items-center gap-1.5">
+              {unvalidatedQueue.length > 0 && (
+                <span
+                  className={`text-xs font-bold tabular-nums ${
+                    unvalidatedNetTotal >= 0 ? 'text-emerald-700' : 'text-slate-700'
+                  }`}
+                >
+                  {unvalidatedNetTotal >= 0 ? '+' : ''}
+                  {formatEUR(unvalidatedNetTotal)}
+                </span>
+              )}
+              <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">
+                {unvalidatedQueue.length}
+              </span>
+            </div>
           </div>
           <p className="text-xs text-slate-500 mb-3">
             {tr(
@@ -510,7 +562,7 @@ export const OverviewView: React.FC<Props> = ({
                     <div className="flex items-center gap-2 shrink-0">
                       <span
                         className={`text-xs font-bold tabular-nums ${
-                          item.type === 'ENTRATA' ? 'text-emerald-700' : 'text-rose-600'
+                          item.type === 'ENTRATA' ? 'text-emerald-700' : 'text-slate-800'
                         }`}
                       >
                         {item.type === 'ENTRATA' ? '+' : '-'}
@@ -518,10 +570,11 @@ export const OverviewView: React.FC<Props> = ({
                       </span>
                       <button
                         onClick={() => onQuickValidate(item)}
-                        title="Valida come Consuntivo (SI)"
-                        className="rounded-lg bg-emerald-50 p-1.5 text-emerald-700 hover:bg-emerald-600 hover:text-white transition"
+                        title={tr('Contabilizza ora (SI)', 'Mark as booked (SI)')}
+                        className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2 py-1 text-[11px] font-semibold text-emerald-700 hover:bg-emerald-600 hover:text-white transition"
                       >
                         <CheckCircle2 className="h-3.5 w-3.5" />
+                        <span className="hidden sm:inline">{tr('Valida', 'Book')}</span>
                       </button>
                     </div>
                   </div>
@@ -530,32 +583,6 @@ export const OverviewView: React.FC<Props> = ({
             )}
           </div>
         </div>
-      </div>
-
-      {/* Focus Mese Selezionato (sotto il grafico annuale) */}
-      <div className="space-y-2">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-          {tr(`Focus Mese Selezionato: ${MONTH_NAMES[selectedMonth - 1]} ${selectedYear}`, `Selected Month Focus: ${MONTH_NAMES[selectedMonth - 1]} ${selectedYear}`)}
-        </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
-            <span className="text-xs font-medium text-slate-500">{tr(`Entrate ${MONTH_NAMES[selectedMonth - 1]}`, `Income ${MONTH_NAMES[selectedMonth - 1]}`)}</span>
-            <div className="mt-1.5 text-lg font-bold text-emerald-700 tabular-nums">{formatEUR(currentMonthBucket.entrate)}</div>
-          </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
-            <span className="text-xs font-medium text-slate-500">{tr(`Uscite ${MONTH_NAMES[selectedMonth - 1]}`, `Expenses ${MONTH_NAMES[selectedMonth - 1]}`)}</span>
-            <div className="mt-1.5 text-lg font-bold text-rose-700 tabular-nums">{formatEUR(currentMonthBucket.uscite)}</div>
-          </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
-            <span className="text-xs font-medium text-slate-500">{tr(`Balance ${MONTH_NAMES[selectedMonth - 1]}`, `Balance ${MONTH_NAMES[selectedMonth - 1]}`)}</span>
-            <div className={`mt-1.5 text-lg font-bold tabular-nums ${currentMonthBucket.balance >= 0 ? 'text-emerald-700' : 'text-rose-600'}`}>
-              {formatEUR(currentMonthBucket.balance)}
-            </div>
-          </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
-            <span className="text-xs font-medium text-slate-500">{tr(`Carta di Credito (Addebito ${MONTH_NAMES[nextMonth - 1]})`, `Credit Card (Bill ${MONTH_NAMES[nextMonth - 1]})`)}</span>
-            <div className="mt-1.5 text-lg font-bold text-violet-700 tabular-nums">{formatEUR(nextMonthCardBill)}</div>
-          </div>
         </div>
       </div>
 
@@ -564,7 +591,7 @@ export const OverviewView: React.FC<Props> = ({
         <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3.5">
           <h3 className="text-sm font-semibold text-slate-900">{tr(`Riepilogo Mensile ${selectedYear}`, `Monthly Summary ${selectedYear}`)}</h3>
           <span className="text-xs text-slate-500">
-            {tr('Include colonna BGT (Mese 13) e disponibilità incrementale', 'Includes BGT (Month 13) column and cumulative balance')}
+            {tr('Disponibilità incrementale mensile', 'Monthly cumulative balance')}
           </span>
         </div>
         <div className="overflow-x-auto">
@@ -583,7 +610,6 @@ export const OverviewView: React.FC<Props> = ({
                     {m.shortLabel}
                   </th>
                 ))}
-                <th className="py-2.5 px-3 text-right font-semibold bg-amber-50/60 text-amber-800">BGT (M13)</th>
                 <th className="py-2.5 px-3 text-right font-bold bg-slate-100 text-slate-900">{tr('TOT Anno', 'Year Total')}</th>
               </tr>
             </thead>
@@ -595,9 +621,8 @@ export const OverviewView: React.FC<Props> = ({
                     {formatEUR(m.entrate)}
                   </td>
                 ))}
-                <td className="py-2.5 px-3 text-right bg-amber-50/30">{formatEUR(annual.bgtEntrate)}</td>
                 <td className="py-2.5 px-3 text-right font-bold text-emerald-700 bg-slate-50">
-                  {formatEUR(annual.totEntrate + annual.bgtEntrate)}
+                  {formatEUR(annual.totEntrate)}
                 </td>
               </tr>
               <tr>
@@ -607,9 +632,8 @@ export const OverviewView: React.FC<Props> = ({
                     {formatEUR(m.uscite)}
                   </td>
                 ))}
-                <td className="py-2.5 px-3 text-right bg-amber-50/30">{formatEUR(annual.bgtUscite)}</td>
                 <td className="py-2.5 px-3 text-right font-bold text-rose-600 bg-slate-50">
-                  {formatEUR(annual.totUscite + annual.bgtUscite)}
+                  {formatEUR(annual.totUscite)}
                 </td>
               </tr>
               <tr className="bg-slate-50/50">
@@ -625,18 +649,11 @@ export const OverviewView: React.FC<Props> = ({
                   </td>
                 ))}
                 <td
-                  className={`py-2.5 px-3 text-right font-semibold bg-amber-50/40 ${
-                    annual.bgtBalance >= 0 ? 'text-emerald-700' : 'text-rose-600'
-                  }`}
-                >
-                  {formatEUR(annual.bgtBalance)}
-                </td>
-                <td
                   className={`py-2.5 px-3 text-right font-bold bg-slate-100 ${
-                    annual.fullBalance >= 0 ? 'text-emerald-700' : 'text-rose-600'
+                    annual.totBalance >= 0 ? 'text-emerald-700' : 'text-rose-600'
                   }`}
                 >
-                  {formatEUR(annual.fullBalance)}
+                  {formatEUR(annual.totBalance)}
                 </td>
               </tr>
               <tr>
@@ -651,7 +668,6 @@ export const OverviewView: React.FC<Props> = ({
                     {formatEUR(m.incremental)}
                   </td>
                 ))}
-                <td className="py-2.5 px-3 text-right text-slate-400 bg-amber-50/30">—</td>
                 <td className="py-2.5 px-3 text-right font-bold text-indigo-700 bg-slate-50">
                   {formatEUR(annual.months[11]?.incremental || 0)}
                 </td>

@@ -106,14 +106,9 @@ export const FreeCheckView: React.FC<Props> = ({
 
       for (const r of matchedRecords) {
         if (Number(r.bgtYear) !== yr) continue;
-        const m = Number(r.bgtMonth);
+        const m = Math.min(12, Math.max(1, Number(r.bgtMonth) || 1));
         const ent = Number(r.entrate || 0);
         const usc = Number(r.uscite || 0);
-        if (m === 13) {
-          bgtEnt += ent;
-          bgtUsc += usc;
-          continue;
-        }
         if (m >= 1 && m <= 12) {
           const b = months[m - 1];
           if (r.validato === 'SI') {
@@ -196,7 +191,13 @@ export const FreeCheckView: React.FC<Props> = ({
               </p>
             </div>
           </div>
-          <label className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 cursor-pointer">
+          <label
+            className={`flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs font-semibold cursor-pointer transition ${
+              includeCC
+                ? 'border-violet-200 bg-violet-50/70 text-violet-800'
+                : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+            }`}
+          >
             <input
               type="checkbox"
               checked={includeCC}
@@ -434,11 +435,6 @@ export const FreeCheckView: React.FC<Props> = ({
                   {formatEUR(yt.totNet)}
                 </strong>
               </span>
-              {yt.bgtNet !== 0 && (
-                <span>
-                  TOT + BGT (M13): <strong className="text-indigo-700">{formatEUR(yt.fullNet)}</strong>
-                </span>
-              )}
             </div>
           </div>
           <div className="overflow-x-auto">
@@ -449,7 +445,6 @@ export const FreeCheckView: React.FC<Props> = ({
                   {yt.months.map(m => (
                     <th key={m.month} className="py-2 px-2 text-right font-semibold">{m.label}</th>
                   ))}
-                  <th className="py-2 px-2.5 text-right font-semibold bg-amber-50/60">BGT (M13)</th>
                   <th className="py-2 px-3 text-right font-bold bg-slate-100">TOT Anno</th>
                 </tr>
               </thead>
@@ -457,25 +452,21 @@ export const FreeCheckView: React.FC<Props> = ({
                 <tr>
                   <td className="py-2 px-3 text-emerald-700 font-medium sticky left-0 bg-white">ENTRATE Consuntivate</td>
                   {yt.months.map(m => <td key={m.month} className="py-2 px-2 text-right">{formatEUR(m.entrateCons)}</td>)}
-                  <td className="py-2 px-2.5 text-right bg-amber-50/30">{formatEUR(yt.bgtEnt)}</td>
                   <td className="py-2 px-3 text-right font-semibold bg-slate-50">{formatEUR(yt.totEntCons)}</td>
                 </tr>
                 <tr>
                   <td className="py-2 px-3 text-emerald-600/80 sticky left-0 bg-white">ENTRATE Forecast</td>
                   {yt.months.map(m => <td key={m.month} className="py-2 px-2 text-right">{formatEUR(m.entrateFor)}</td>)}
-                  <td className="py-2 px-2.5 text-right bg-amber-50/30">—</td>
                   <td className="py-2 px-3 text-right font-semibold bg-slate-50">{formatEUR(yt.totEntFor)}</td>
                 </tr>
                 <tr>
                   <td className="py-2 px-3 text-rose-600 font-medium sticky left-0 bg-white">USCITE Consuntivate</td>
                   {yt.months.map(m => <td key={m.month} className="py-2 px-2 text-right">{formatEUR(m.usciteCons)}</td>)}
-                  <td className="py-2 px-2.5 text-right bg-amber-50/30">{formatEUR(yt.bgtUsc)}</td>
                   <td className="py-2 px-3 text-right font-semibold bg-slate-50">{formatEUR(yt.totUscCons)}</td>
                 </tr>
                 <tr>
                   <td className="py-2 px-3 text-amber-700 sticky left-0 bg-white">USCITE Forecast</td>
                   {yt.months.map(m => <td key={m.month} className="py-2 px-2 text-right">{formatEUR(m.usciteFor)}</td>)}
-                  <td className="py-2 px-2.5 text-right bg-amber-50/30">—</td>
                   <td className="py-2 px-3 text-right font-semibold bg-slate-50">{formatEUR(yt.totUscFor)}</td>
                 </tr>
                 <tr className="bg-slate-50/60 font-bold">
@@ -485,7 +476,6 @@ export const FreeCheckView: React.FC<Props> = ({
                       {formatEUR(m.tot)}
                     </td>
                   ))}
-                  <td className="py-2 px-2.5 text-right bg-amber-50/40">{formatEUR(yt.bgtNet)}</td>
                   <td className={`py-2 px-3 text-right bg-slate-100 ${yt.fullNet >= 0 ? 'text-emerald-700' : 'text-rose-600'}`}>
                     {formatEUR(yt.fullNet)}
                   </td>
@@ -520,7 +510,7 @@ export const FreeCheckView: React.FC<Props> = ({
                   <tr key={r.id} className="hover:bg-slate-50">
                     <td className="py-2 px-3 tabular-nums whitespace-nowrap">{formatDateIT(r.data)}</td>
                     <td className="py-2 px-2 tabular-nums whitespace-nowrap text-slate-500">
-                      {r.bgtMonth === 13 ? `BGT/${r.bgtYear}` : `${String(r.bgtMonth).padStart(2, '0')}/${r.bgtYear}`}
+                      {`${String(r.bgtMonth).padStart(2, '0')}/${r.bgtYear}`}
                     </td>
                     <td className="py-2 px-2 text-center">
                       <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${r.validato === 'SI' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-100 text-amber-800'}`}>

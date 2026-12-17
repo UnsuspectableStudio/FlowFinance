@@ -193,13 +193,7 @@ export function computeAnnualSummary(
 
     const ent = Number(r.entrate || 0);
     const usc = Number(r.uscite || 0);
-    const m = Number(r.bgtMonth);
-
-    if (m === 13) {
-      bgtEntrate += ent;
-      bgtUscite += usc;
-      continue;
-    }
+    const m = Math.min(12, Math.max(1, Number(r.bgtMonth) || 1));
 
     if (m >= 1 && m <= 12) {
       const b = months[m - 1];

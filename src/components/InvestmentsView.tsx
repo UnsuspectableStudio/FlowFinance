@@ -68,6 +68,7 @@ export const InvestmentsView: React.FC<Props> = ({
   const [tagFilter, setTagFilter] = useState<string>('ALL');
   const [timeframe, setTimeframe] = useState<'1M' | '6M' | '1A' | 'MAX'>('MAX');
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [showCharts, setShowCharts] = useState(true);
 
   const bankNameById = (id?: string) => bankAccounts.find(b => b.id === id)?.bankName || '—';
   const invNameById = (id?: string) => investments.find(i => i.id === id)?.name || '';
@@ -242,6 +243,13 @@ export const InvestmentsView: React.FC<Props> = ({
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setShowCharts(v => !v)}
+              className="rounded-xl border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-700 transition"
+            >
+              {showCharts ? tr('Nascondi Grafici', 'Hide Charts') : tr('Mostra Grafici', 'Show Charts')}
+            </button>
             <div className="inline-flex rounded-xl bg-slate-800/90 p-1 border border-slate-700/70">
               {(['1M', '6M', '1A', 'MAX'] as const).map(tf => (
                 <button
@@ -303,6 +311,7 @@ export const InvestmentsView: React.FC<Props> = ({
         </div>
 
         {/* Charts Row: Area + Donut */}
+        {showCharts && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
           <div className="lg:col-span-2 rounded-xl border border-slate-700/70 bg-slate-800/50 p-4">
             <div className="flex items-center justify-between mb-3">
@@ -377,6 +386,7 @@ export const InvestmentsView: React.FC<Props> = ({
             )}
           </div>
         </div>
+        )}
       </div>
 
       {/* Filters Bar */}
@@ -471,13 +481,22 @@ export const InvestmentsView: React.FC<Props> = ({
             ))}
           </select>
 
-          <button
-            type="button"
-            onClick={resetFilters}
-            className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50"
-          >
-            <Filter className="h-3.5 w-3.5" /> Reset
-          </button>
+          {(search.trim() !== '' ||
+            investmentFilter !== 'ALL' ||
+            bankFilter !== 'ALL' ||
+            yearFilter !== 'ALL' ||
+            monthFilter !== 'ALL' ||
+            validatoFilter !== 'ALL' ||
+            catFilter !== 'ALL' ||
+            tagFilter !== 'ALL') && (
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50"
+            >
+              <Filter className="h-3.5 w-3.5" /> Reset
+            </button>
+          )}
         </div>
 
         {selectedIds.size > 0 && (

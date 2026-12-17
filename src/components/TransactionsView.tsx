@@ -76,6 +76,7 @@ export const TransactionsView: React.FC<Props> = ({
   const [bulkCat, setBulkCat] = useState('');
   const [bulkUnico, setBulkUnico] = useState('');
   const [page, setPage] = useState(1);
+  const [showCharts, setShowCharts] = useState(true);
   const [exportOpen, setExportOpen] = useState(false);
   const [expStart, setExpStart] = useState('');
   const [expEnd, setExpEnd] = useState('');
@@ -336,7 +337,7 @@ export const TransactionsView: React.FC<Props> = ({
         </div>
         <div className="rounded-xl border border-slate-200 bg-white px-4 py-2.5">
           <div className="text-[11px] text-slate-500">{tr('Totale Uscite', 'Total Expenses')}</div>
-          <div className="text-sm font-bold text-rose-600 tabular-nums">{formatEUR(stats.uscite)}</div>
+          <div className="text-sm font-bold text-slate-900 tabular-nums">{formatEUR(stats.uscite)}</div>
         </div>
         <div className="rounded-xl border border-slate-200 bg-white px-4 py-2.5">
           <div className="text-[11px] text-slate-500">{tr('Saldo Netto (Delta)', 'Net Balance (Delta)')}</div>
@@ -344,9 +345,9 @@ export const TransactionsView: React.FC<Props> = ({
             {formatEUR(stats.net)}
           </div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white px-4 py-2.5">
-          <div className="text-[11px] text-slate-500">{tr('Saldo Reale / Banca', 'Actual Bank Balance')}</div>
-          <div className="text-xs font-bold text-indigo-700 tabular-nums">
+        <div className="rounded-xl border border-indigo-200/80 bg-indigo-50/40 px-4 py-2.5">
+          <div className="text-[11px] font-semibold text-indigo-700">{tr('Saldo Reale / Banca', 'Actual Bank Balance')}</div>
+          <div className={`text-sm font-extrabold tabular-nums ${reconciliation.calculatedBalance >= 0 ? 'text-indigo-700' : 'text-rose-600'}`}>
             {formatEUR(reconciliation.calculatedBalance)}
             {reconciliation.lastBankDisponibile !== null && (
               <span className="block text-[10px] font-medium text-slate-500">
@@ -358,7 +359,16 @@ export const TransactionsView: React.FC<Props> = ({
       </div>
 
       {/* Fintech Charts Strip: Flusso & Allocazione Categorie */}
-      {(() => {
+      <div className="flex items-center justify-end">
+        <button
+          type="button"
+          onClick={() => setShowCharts(v => !v)}
+          className="rounded-lg border border-slate-200 bg-white px-3 py-1 text-[11px] font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition"
+        >
+          {showCharts ? tr('Nascondi Grafici', 'Hide Charts') : tr('Mostra Grafici', 'Show Charts')}
+        </button>
+      </div>
+      {showCharts && (() => {
         const byMonth = new Map<string, { label: string; Entrate: number; Uscite: number }>();
         const byCat = new Map<string, number>();
         for (const r of [...filtered].sort((a, b) => (a.data || '').localeCompare(b.data || ''))) {
@@ -486,7 +496,6 @@ export const TransactionsView: React.FC<Props> = ({
           >
             <option value="ALL">{tr('Tutti i Mesi', 'All Months')}</option>
             {(lang === 'en' ? MONTH_NAMES_EN : MONTH_NAMES).map((m, idx) => <option key={m} value={String(idx + 1)}>{m}</option>)}
-            <option value="13">{tr('BGT (Mese 13)', 'BGT (Month 13)')}</option>
           </select>
 
           <select
@@ -679,7 +688,7 @@ export const TransactionsView: React.FC<Props> = ({
                       <td className="py-2.5 px-2.5 whitespace-nowrap">
                         <div className="font-medium text-slate-800 tabular-nums">{formatDateIT(t.data)}</div>
                         <div className="text-[11px] text-slate-400 tabular-nums">
-                          {t.bgtMonth === 13 ? `BGT M13/${t.bgtYear}` : `${String(t.bgtMonth).padStart(2, '0')}/${t.bgtYear}`}
+                          {`${String(t.bgtMonth).padStart(2, '0')}/${t.bgtYear}`}
                           {t.bankAccountId && bankNameMap.get(t.bankAccountId) && (
                             <span className="ml-1 text-slate-500">· {bankNameMap.get(t.bankAccountId)}</span>
                           )}

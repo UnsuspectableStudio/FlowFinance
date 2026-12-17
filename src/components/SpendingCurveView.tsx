@@ -164,7 +164,7 @@ export const SpendingCurveView: React.FC<Props> = ({
                   validatoMode === m ? 'bg-white text-indigo-700 shadow-2xs' : 'text-slate-600'
                 }`}
               >
-                {m === 'ALL' ? 'Tutti (Contabilizzati + Previsti)' : m === 'SI' ? 'Contabilizzati' : 'Previsti'}
+                {m === 'ALL' ? 'Tutti' : m === 'SI' ? 'Contabilizzati' : 'Previsti'}
               </button>
             ))}
           </div>
@@ -311,7 +311,6 @@ export const SpendingCurveView: React.FC<Props> = ({
                     {m.shortLabel}
                   </th>
                 ))}
-                <th className="py-2.5 px-3 text-right font-semibold bg-amber-50/60 text-amber-800">BGT (M13)</th>
                 <th className="py-2.5 px-3 text-right font-bold bg-slate-100">TOT Anno</th>
               </tr>
             </thead>
@@ -319,14 +318,12 @@ export const SpendingCurveView: React.FC<Props> = ({
               <tr>
                 <td className="py-2 px-3 font-semibold text-emerald-700 sticky left-0 bg-white">TOT ENTRATE</td>
                 {summary.months.map(m => <td key={m.month} className="py-2 px-2 text-right">{formatEUR(m.entrate)}</td>)}
-                <td className="py-2 px-3 text-right bg-amber-50/30">{formatEUR(summary.bgtEntrate)}</td>
-                <td className="py-2 px-3 text-right font-bold bg-slate-50 text-emerald-700">{formatEUR(summary.totEntrate + summary.bgtEntrate)}</td>
+                <td className="py-2 px-3 text-right font-bold bg-slate-50 text-emerald-700">{formatEUR(summary.totEntrate)}</td>
               </tr>
               <tr>
                 <td className="py-2 px-3 font-semibold text-rose-600 sticky left-0 bg-white">TOT USCITE</td>
                 {summary.months.map(m => <td key={m.month} className="py-2 px-2 text-right">{formatEUR(m.uscite)}</td>)}
-                <td className="py-2 px-3 text-right bg-amber-50/30">{formatEUR(summary.bgtUscite)}</td>
-                <td className="py-2 px-3 text-right font-bold bg-slate-50 text-rose-600">{formatEUR(summary.totUscite + summary.bgtUscite)}</td>
+                <td className="py-2 px-3 text-right font-bold bg-slate-50 text-rose-600">{formatEUR(summary.totUscite)}</td>
               </tr>
               <tr className="bg-slate-50/50">
                 <td className="py-2 px-3 font-semibold text-slate-900 sticky left-0 bg-slate-50">Balance CC</td>
@@ -335,7 +332,6 @@ export const SpendingCurveView: React.FC<Props> = ({
                     {formatEUR(m.balance)}
                   </td>
                 ))}
-                <td className="py-2 px-3 text-right font-semibold bg-amber-50/40">{formatEUR(summary.bgtBalance)}</td>
                 <td className="py-2 px-3 text-right font-bold bg-slate-100">{formatEUR(summary.fullBalance)}</td>
               </tr>
               <tr>
@@ -345,13 +341,11 @@ export const SpendingCurveView: React.FC<Props> = ({
                     {formatEUR(m.incremental)}
                   </td>
                 ))}
-                <td className="py-2 px-3 text-right text-slate-400 bg-amber-50/30">—</td>
                 <td className="py-2 px-3 text-right font-bold bg-slate-50">{formatEUR(summary.months[11]?.incremental || 0)}</td>
               </tr>
               <tr>
                 <td className="py-2 px-3 text-slate-600 sticky left-0 bg-white">Entrate Contabilizzate</td>
                 {summary.months.map(m => <td key={m.month} className="py-2 px-2 text-right text-slate-600">{formatEUR(m.entrateValidated)}</td>)}
-                <td className="py-2 px-3 text-right text-slate-400 bg-amber-50/30">—</td>
                 <td className="py-2 px-3 text-right font-semibold bg-slate-50">
                   {formatEUR(summary.months.reduce((s, m) => s + m.entrateValidated, 0))}
                 </td>
@@ -359,7 +353,6 @@ export const SpendingCurveView: React.FC<Props> = ({
               <tr>
                 <td className="py-2 px-3 text-slate-600 sticky left-0 bg-white">Uscite Contabilizzate</td>
                 {summary.months.map(m => <td key={m.month} className="py-2 px-2 text-right text-slate-600">{formatEUR(m.usciteValidated)}</td>)}
-                <td className="py-2 px-3 text-right text-slate-400 bg-amber-50/30">—</td>
                 <td className="py-2 px-3 text-right font-semibold bg-slate-50">
                   {formatEUR(summary.months.reduce((s, m) => s + m.usciteValidated, 0))}
                 </td>

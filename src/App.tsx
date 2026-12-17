@@ -23,6 +23,7 @@ import {
   TrendingUp,
   Sun,
   Moon,
+  ChevronDown,
   CalendarCheck,
 } from 'lucide-react';
 import type {
@@ -51,6 +52,7 @@ export function App() {
   const [data, setData] = useState<BootstrapPayload | null>(null);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<TabId>('overview');
+  const [openGroup, setOpenGroup] = useState<string>('Operatività');
   const [selectedYear, setSelectedYear] = useState<number>(2026);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -81,7 +83,16 @@ export function App() {
     fetchBootstrap();
   }, [fetchBootstrap]);
 
-  const theme: 'light' | 'dark' = data?.settings?.theme === 'dark' ? 'dark' : 'light';
+  const [theme, setTheme] = useState<'light' | 'dark'>(() =>
+    localStorage.getItem('flowledger_theme') === 'dark' ? 'dark' : 'light'
+  );
+
+  useEffect(() => {
+    if (data?.settings?.theme === 'dark' || data?.settings?.theme === 'light') {
+      setTheme(data.settings.theme);
+      localStorage.setItem('flowledger_theme', data.settings.theme);
+    }
+  }, [data?.settings?.theme]);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -251,13 +262,26 @@ export function App() {
   const lang: AppLanguage = settings.language === 'en' ? 'en' : 'it';
 
   const handleToggleTheme = async (nextTheme: 'light' | 'dark') => {
+    setTheme(nextTheme);
     document.documentElement.setAttribute('data-theme', nextTheme);
-    await fetch('/api/settings', {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...settings, theme: nextTheme }),
-    });
-    await fetchBootstrap();
+    localStorage.setItem('flowledger_theme', nextTheme);
+    setData(prev =>
+      prev
+        ? { ...prev, settings: { ...(prev.settings || settings), theme: nextTheme } as BootstrapPayload['settings'] }
+        : prev
+    );
+    try {
+      const res = await fetch('/api/settings', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...settings, theme: nextTheme }),
+      });
+      if (res.ok) {
+        await fetchBootstrap();
+      }
+    } catch {
+      // Backend offline: localStorage + optimistic state keep theme working
+    }
   };
 
   const handleToggleLanguage = async (nextLang: AppLanguage) => {
@@ -269,35 +293,22 @@ export function App() {
     await fetchBootstrap();
   };
 
-  const navItems: { id: TabId; label: string; icon: React.ReactNode; badge?: number }[] = [
-    { id: 'overview', label: t(lang, 'nav.overview'), icon: <LayoutDashboard className="h-4 w-4" /> },
+  const navItems: { id: TabId; label: string; icon: React.ReactNode; badge?: number; group: string }[] = [
+    // 1. Operatività Quotidiana
+    { id: 'overview', label: t(lang, 'nav.overview'), icon: <LayoutDashboard className="h-4 w-4" />, group: 'Operatività' },
     {
       id: 'transactions',
       label: t(lang, 'nav.transactions'),
       icon: <ArrowLeftRight className="h-4 w-4" />,
       badge: transactions.length,
+      group: 'Operatività',
     },
     {
       id: 'credit-card',
       label: t(lang, 'nav.credit-card'),
       icon: <CreditCard className="h-4 w-4" />,
       badge: creditCardMovements.length,
-    },
-    {
-      id: 'investments',
-      label: t(lang, 'nav.investments'),
-      icon: <TrendingUp className="h-4 w-4" />,
-      badge: transactions.filter(t => Boolean(t.targetInvestmentId) || t.categoriaPrincipale === 'Risparmio & Investimenti').length,
-    },
-    { id: 'spending-curve', label: t(lang, 'nav.spending-curve'), icon: <Activity className="h-4 w-4" /> },
-    { id: 'free-check', label: t(lang, 'nav.free-check'), icon: <SlidersHorizontal className="h-4 w-4" /> },
-    {
-      id: 'forecast',
-      label: t(lang, 'nav.forecast'),
-      icon: <Target className="h-4 w-4" />,
-      badge:
-        transactions.filter(t => t.validato === 'NO').length +
-        creditCardMovements.filter(c => c.validato === 'NO').length,
+      group: 'Operatività',
     },
     {
       id: 'plans',
@@ -306,11 +317,33 @@ export function App() {
       badge:
         transactions.filter(t => Boolean(t.planId) && t.validato === 'NO').length +
         creditCardMovements.filter(c => Boolean(c.planId) && c.validato === 'NO').length,
+      group: 'Operatività',
     },
-    { id: 'years', label: t(lang, 'nav.years'), icon: <CalendarRange className="h-4 w-4" />, badge: accountingYears.length },
-    { id: 'settings', label: t(lang, 'nav.settings'), icon: <Settings className="h-4 w-4" /> },
-    { id: 'import', label: t(lang, 'nav.import'), icon: <Upload className="h-4 w-4" /> },
-    { id: 'about', label: t(lang, 'nav.about'), icon: <Info className="h-4 w-4" /> },
+    // 2. Pianificazione & Patrimonio
+    {
+      id: 'forecast',
+      label: t(lang, 'nav.forecast'),
+      icon: <Target className="h-4 w-4" />,
+      badge:
+        transactions.filter(t => t.validato === 'NO').length +
+        creditCardMovements.filter(c => c.validato === 'NO').length,
+      group: 'Pianificazione',
+    },
+    {
+      id: 'investments',
+      label: t(lang, 'nav.investments'),
+      icon: <TrendingUp className="h-4 w-4" />,
+      badge: transactions.filter(t => Boolean(t.targetInvestmentId) || t.categoriaPrincipale === 'Risparmio & Investimenti').length,
+      group: 'Pianificazione',
+    },
+    // 3. Analisi
+    { id: 'spending-curve', label: t(lang, 'nav.spending-curve'), icon: <Activity className="h-4 w-4" />, group: 'Analisi' },
+    { id: 'free-check', label: t(lang, 'nav.free-check'), icon: <SlidersHorizontal className="h-4 w-4" />, group: 'Analisi' },
+    // 4. Sistema & Configurazione
+    { id: 'years', label: t(lang, 'nav.years'), icon: <CalendarRange className="h-4 w-4" />, badge: accountingYears.length, group: 'Sistema' },
+    { id: 'import', label: t(lang, 'nav.import'), icon: <Upload className="h-4 w-4" />, group: 'Sistema' },
+    { id: 'settings', label: t(lang, 'nav.settings'), icon: <Settings className="h-4 w-4" />, group: 'Sistema' },
+    { id: 'about', label: t(lang, 'nav.about'), icon: <Info className="h-4 w-4" />, group: 'Sistema' },
   ];
 
   const currentTitle = navItems.find(n => n.id === activeTab)?.label || 'FlowFinance';
@@ -343,13 +376,40 @@ export function App() {
         </div>
 
         <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
-          {navItems.map(item => {
+          {navItems.map((item, idx) => {
             const active = activeTab === item.id;
+            const prevGroup = idx > 0 ? navItems[idx - 1].group : null;
+            const showGroupHeader = item.group !== prevGroup;
+            const isGroupOpen = openGroup === item.group || active;
             return (
+              <React.Fragment key={item.id}>
+                {showGroupHeader && (
+                  <button
+                    type="button"
+                    onClick={() => setOpenGroup(prev => (prev === item.group ? '' : item.group))}
+                    onMouseEnter={() => {
+                      if (window.innerWidth >= 1024) setOpenGroup(item.group);
+                    }}
+                    className={`w-full flex items-center justify-between rounded-xl px-3 py-2 ${idx > 0 ? 'mt-2' : ''} text-xs font-bold uppercase tracking-wide transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+                      openGroup === item.group
+                        ? 'bg-indigo-50 text-indigo-800'
+                        : 'bg-slate-50 text-slate-700 hover:bg-slate-100 hover:text-slate-900'
+                    }`}
+                  >
+                    <span>{item.group}</span>
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                        openGroup === item.group ? 'rotate-180 text-indigo-600' : 'text-slate-400'
+                      }`}
+                    />
+                  </button>
+                )}
+              {isGroupOpen && (
+              <div className="ml-3 pl-2.5 border-l-2 border-indigo-200">
               <button
-                key={item.id}
                 onClick={() => {
                   setActiveTab(item.id);
+                  setOpenGroup(item.group);
                   setMobileMenuOpen(false);
                 }}
                 className={`w-full flex items-center justify-between rounded-xl px-3 py-2.5 text-xs font-semibold transition ${
@@ -372,6 +432,9 @@ export function App() {
                   </span>
                 )}
               </button>
+              </div>
+              )}
+              </React.Fragment>
             );
           })}
         </nav>

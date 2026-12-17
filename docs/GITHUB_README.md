@@ -1,6 +1,6 @@
 # FlowFinance — Personal Finance & Budget Studio
 
-![Version](https://img.shields.io/badge/version-1.1.0-indigo)
+![Version](https://img.shields.io/badge/version-1.1.1-indigo)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20(x64)-blue)
 ![License](https://img.shields.io/badge/license-Proprietary%20Freeware-emerald)
 [![Ko-fi](https://img.shields.io/badge/Support%20on-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/unsuspectablestudio)
@@ -8,10 +8,10 @@
 **FlowFinance** è un'applicazione desktop **100% locale e offline** per la gestione completa della finanza personale, progettata da **Paolo Scalia — UnsuspectableStudio**.
 
 <p align="left">
-  <a href="https://github.com/UnsuspectableStudio/FlowFinance/releases/latest/download/FlowFinance-Setup-1.1.0.exe">
+  <a href="https://github.com/UnsuspectableStudio/FlowFinance/releases/latest/download/FlowFinance-Setup-1.1.1.exe">
     <img src="https://img.shields.io/badge/Scarica%20per%20Windows-Installer%20(.exe)-4F46E5?style=for-the-badge&logo=windows&logoColor=white" alt="Scarica FlowFinance Installer (.exe)" />
   </a>
-  <a href="https://github.com/UnsuspectableStudio/FlowFinance/releases/latest/download/FlowFinance-1.1.0-portable.zip">
+  <a href="https://github.com/UnsuspectableStudio/FlowFinance/releases/latest/download/FlowFinance-1.1.1-portable.zip">
     <img src="https://img.shields.io/badge/Versione%20Portabile-ZIP-0EA5E9?style=for-the-badge&logo=files&logoColor=white" alt="Scarica FlowFinance Portabile (.zip)" />
   </a>
   <a href="https://ko-fi.com/unsuspectablestudio">
@@ -19,7 +19,7 @@
   </a>
 </p>
 
-> 📥 **Download diretto v1.1.0**: [Installer Windows (`FlowFinance-Setup-1.1.0.exe`)](https://github.com/UnsuspectableStudio/FlowFinance/releases/latest/download/FlowFinance-Setup-1.1.0.exe) · [Portabile (`FlowFinance-1.1.0-portable.zip`)](https://github.com/UnsuspectableStudio/FlowFinance/releases/latest/download/FlowFinance-1.1.0-portable.zip) · [Tutte le Release](https://github.com/UnsuspectableStudio/FlowFinance/releases)
+> 📥 **Download diretto v1.1.1**: [Installer Windows (`FlowFinance-Setup-1.1.1.exe`)](https://github.com/UnsuspectableStudio/FlowFinance/releases/latest/download/FlowFinance-Setup-1.1.1.exe) · [Portabile (`FlowFinance-1.1.1-portable.zip`)](https://github.com/UnsuspectableStudio/FlowFinance/releases/latest/download/FlowFinance-1.1.1-portable.zip) · [Tutte le Release](https://github.com/UnsuspectableStudio/FlowFinance/releases)
 
 Tutti i tuoi dati finanziari restano esclusivamente sul tuo computer (database locale **SQLite**), senza cloud obbligatori, senza abbonamenti e senza tracciamento.
 
@@ -48,8 +48,8 @@ Scarica l'ultima versione dalla pagina [**Releases**](https://github.com/Unsuspe
 
 | Pacchetto | Descrizione |
 |---|---|
-| **`FlowFinance-Setup-1.1.0.exe`** | **Installer consigliato** — installazione guidata con scelta aggiornamento (mantiene dati e backup) o installazione pulita, collegamenti Desktop/Menu Start e Release Notes. |
-| **`FlowFinance-1.1.0-portable.zip`** | **Versione Portabile** — estrai la cartella e avvia `FlowFinance.exe` senza installazione. |
+| **`FlowFinance-Setup-1.1.1.exe`** | **Installer consigliato** — installazione guidata con scelta aggiornamento (mantiene dati e backup) o installazione pulita, collegamenti Desktop/Menu Start e Release Notes. |
+| **`FlowFinance-1.1.1-portable.zip`** | **Versione Portabile** — estrai la cartella e avvia `FlowFinance.exe` senza installazione. |
 
 > **Nota Windows SmartScreen**: trattandosi di un software indipendente senza firma digitale commerciale a pagamento, al primo avvio Windows potrebbe mostrare l'avviso *"Windows ha protetto il PC"*. Clicca su **Ulteriori informazioni → Esegui comunque** per avviare l'applicazione.
 

@@ -11,7 +11,7 @@ export interface TransactionRecord {
   isBgtAnnual?: boolean;
   regMonth: number;
   regYear: number;
-  bgtMonth: number; // 1..12 or 13 for BGT
+  bgtMonth: number; // 1..12
   bgtYear: number;
   categoriaPrincipale: string;
   sottoCategoria?: string;

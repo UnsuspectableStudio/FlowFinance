@@ -1,5 +1,13 @@
 # Note di Rilascio / Release Notes — FlowFinance
 
+## [1.1.1] - 2026-12-17
+### Novità & Miglioramenti
+- **Nuova gerarchia menu laterale:** riorganizzati i menu in 4 gruppi (`Operatività`, `Pianificazione`, `Analisi`, `Sistema`) con apertura al click/passaggio del mouse su desktop e sottomenu indentati.
+- **Ottimizzazione schede principali:** migliorata la gerarchia KPI, introdotti grafici/analisi collassabili e filtri più puliti su *Dashboard*, *Movimenti Conto*, *Carte di Credito*, *Investimenti & Risparmio*, *Curva di Spesa*, *Confronto Multi-Anno*, *Spese & Scadenze* e *Anni Contabili*.
+- **Impostazioni riorganizzate:** separata la scheda *Preferenze & Aspetto* da *Conti & Carte*.
+- **Rimozione BGT Mese 13:** eliminato il supporto a Mese 13 da tutte le viste e importazioni.
+- **Correzioni UI:** risolto il cambio tema Chiaro/Scuro istantaneo e aggiornati i link in *Info Programma*.
+
 ## [1.1.0] - 2026-12-12
 ### Novità (Added)
 - **Nuova sezione `Spese & Scadenze` (Preventivi & Rate)**: gestione integrata di preventivi (es. *Condominio*, *Ristrutturazioni*, *Assicurazioni*) con inserimento delle singole rate in stato `NO` direttamente sul conto corrente scelto.

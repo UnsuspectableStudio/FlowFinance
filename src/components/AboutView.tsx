@@ -168,7 +168,7 @@ export const AboutView: React.FC = () => {
         <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-1">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
             <Globe className="h-4 w-4 text-indigo-600" />
-            Sito di Riferimento
+            Sito Web Ufficiale
           </div>
           <a
             href={APP_INFO.websiteUrl}
@@ -176,7 +176,7 @@ export const AboutView: React.FC = () => {
             rel="noreferrer"
             className="text-sm font-semibold text-indigo-700 hover:underline break-all"
           >
-            {APP_INFO.websiteUrl}
+            {APP_INFO.websiteUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}
           </a>
         </div>
 
@@ -206,7 +206,7 @@ export const AboutView: React.FC = () => {
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-rose-700 hover:underline break-all"
           >
-            {APP_INFO.supportUrl}
+            {APP_INFO.supportUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}
           </a>
         </div>
       </div>

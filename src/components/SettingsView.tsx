@@ -57,7 +57,7 @@ export const SettingsView: React.FC<Props> = ({
   onRefresh,
 }) => {
   const { tr } = useLanguage();
-  const [subTab, setSubTab] = useState<'accounts' | 'categories' | 'rules' | 'backup'>('accounts');
+  const [subTab, setSubTab] = useState<'accounts' | 'categories' | 'rules' | 'preferences' | 'backup'>('accounts');
   const [backupFiles, setBackupFiles] = useState<{ filename: string; size: number; createdAt: string }[]>([]);
   const [backupMode, setBackupMode] = useState<'fulldb' | 'filtered'>('fulldb');
   const [backupYear, setBackupYear] = useState<string>('');
@@ -393,7 +393,7 @@ export const SettingsView: React.FC<Props> = ({
             }`}
           >
             <Building2 className="h-3.5 w-3.5" />
-            {tr('Conti, Carte & Aspetto', 'Accounts, Cards & Theme')}
+            {tr('Conti & Carte', 'Accounts & Cards')}
           </button>
           <button
             type="button"
@@ -414,6 +414,15 @@ export const SettingsView: React.FC<Props> = ({
           >
             <Wand2 className="h-3.5 w-3.5" />
             {tr('Regole Auto', 'Auto Rules')} ({autoRules.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => setSubTab('preferences')}
+            className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
+              subTab === 'preferences' ? 'bg-indigo-500 text-white shadow-xs' : 'text-slate-300 hover:text-white'
+            }`}
+          >
+            {tr('Preferenze & Aspetto', 'Preferences & Theme')}
           </button>
           <button
             type="button"
@@ -819,6 +828,7 @@ export const SettingsView: React.FC<Props> = ({
       )}
 
       {/* Currency & Number Formatting Section */}
+      {subTab === 'preferences' ? (
       <form onSubmit={handleSaveFormatting} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs space-y-4">
         <div className="flex items-center justify-between">
           <div>
@@ -916,7 +926,8 @@ export const SettingsView: React.FC<Props> = ({
           </div>
         </div>
       </form>
-
+      ) : (
+      <>
       {/* Conti Correnti Section */}
       <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs space-y-4">
         <div className="flex items-center gap-2">
@@ -1482,6 +1493,8 @@ export const SettingsView: React.FC<Props> = ({
             </div>
           </div>
         </div>
+      )}
+      </>
       )}
     </div>
   );

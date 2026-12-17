@@ -150,7 +150,6 @@ export const ForecastBudgetView: React.FC<Props> = ({
               {MONTH_NAMES.map((m, idx) => (
                 <option key={m} value={String(idx + 1)}>{m}</option>
               ))}
-              <option value="13">BGT (Mese 13)</option>
             </select>
             <button
               onClick={onOpenNewForecast}
@@ -269,7 +268,7 @@ export const ForecastBudgetView: React.FC<Props> = ({
                         <td className="py-2.5 px-3 whitespace-nowrap tabular-nums">
                           <div className="font-medium text-slate-800">{formatDateIT(r.data)}</div>
                           <div className="text-[10px] text-slate-400">
-                            {r.bgtMonth === 13 ? 'BGT M13' : `${String(r.bgtMonth).padStart(2, '0')}/${r.bgtYear}`}
+                            {`${String(r.bgtMonth).padStart(2, '0')}/${r.bgtYear}`}
                             {r.ricorrente && <Repeat className="inline h-3 w-3 ml-1 text-indigo-500" />}
                           </div>
                         </td>
